@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📺 Streaming Desenhos Antigos 2
 
-## Getting Started
+Plataforma Full Stack dedicada à catalogação e visualização de desenhos animados clássicos. Um ambiente inspirado nos serviços modernos de streaming, desenvolvido para reunir grandes clássicos da animação em um só lugar.
 
-First, run the development server:
+🌐 **Demonstração:** https://streaming-desenhos-antigos-2.vercel.app/
+
+## ✨ Sobre o projeto
+
+O Streaming Desenhos Antigos 2 é uma aplicação web que permite explorar um catálogo de desenhos clássicos, consultar informações sobre suas produções e acessar conteúdos por meio de autenticação.
+
+O projeto conta com uma interface moderna, organização por estúdios e criadores, painel administrativo e integração com banco de dados PostgreSQL.
+
+## 🚀 Funcionalidades
+
+- Catálogo público de desenhos animados.
+- Organização de desenhos por estúdios e criadores.
+- Pesquisa de títulos.
+- Página de detalhes dos desenhos.
+- Exibição de capas e informações.
+- Autenticação de usuários.
+- Área de assinante.
+- Controle de acesso à reprodução de vídeos.
+- Painel administrativo.
+- Cadastro e edição de desenhos.
+- Gerenciamento de informações relacionadas a estúdios e criadores.
+- Integração com banco de dados PostgreSQL.
+
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+|---|---|
+| Next.js | Framework da aplicação |
+| React | Interface de usuário |
+| TypeScript | Tipagem e desenvolvimento |
+| Prisma ORM | Comunicação com o banco |
+| PostgreSQL | Banco de dados |
+| JWT (Jose) | Autenticação |
+| bcryptjs | Proteção de senhas |
+| CSS | Estilização |
+| Vercel | Hospedagem e publicação |
+
+## 🔐 Acesso para demonstração
+
+A aplicação disponibiliza uma conta de demonstração para conhecer a área de usuário.
+
+- **Usuário:** `usuario`
+- **Senha:** `123456`
+
+As credenciais são destinadas exclusivamente à demonstração.
+
+## 🖥️ Executar localmente
+
+### Pré-requisitos
+
+- Node.js
+- npm
+- Banco de dados PostgreSQL
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/awaldige/streaming-desenhos-antigos-2.git
+```
+
+### 2. Entrar na pasta
+
+```bash
+cd streaming-desenhos-antigos-2
+```
+
+### 3. Instalar as dependências
+
+```bash
+npm install
+```
+
+### 4. Configurar as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+DATABASE_URL="sua_url_de_conexao_postgresql"
+AUTH_SECRET="sua_chave_secreta"
+```
+
+Configure os valores de acordo com seu ambiente PostgreSQL. Nunca publique credenciais reais no GitHub.
+
+### 5. Gerar o Prisma Client
+
+```bash
+npx prisma generate
+```
+
+### 6. Iniciar o projeto
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A aplicação estará disponível em:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ☁️ Deploy
 
-## Learn More
+O projeto está publicado na Vercel e utiliza PostgreSQL hospedado na Aiven.
 
-To learn more about Next.js, take a look at the following resources:
+**Acessar aplicação:**  
+https://streaming-desenhos-antigos-2.vercel.app/
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📂 Repositório
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+https://github.com/awaldige/streaming-desenhos-antigos-2
 
-## Deploy on Vercel
+## 👨‍💻 Desenvolvimento
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Projeto desenvolvido por **AW Technology**, com foco em desenvolvimento Full Stack, organização de dados, autenticação e criação de aplicações web modernas.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Streaming Desenhos Antigos 2** — Uma viagem pela história dos desenhos animados.
