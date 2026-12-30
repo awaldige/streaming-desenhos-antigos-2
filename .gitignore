@@ -39,3 +39,33 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# Backups locais do banco de dados
+/backup-relacionamentos-*/
+
+# Arquivos tempor√°rios e backups de c√≥digo
+*.bak
+*.backup
+*.backup.tsx
+
+# Scripts locais de cadastro, auditoria e migra√ß√£o
+/*.cjs
+/*.mjs
+
+# Arquivos tempor√°rios de verifica√ß√£o
+/verificar-*.cjs
+
+# Backups e arquivos tempor·rios
+*.bak
+*.backup
+*.backup.tsx
+
+# Scripts locais de cadastro e auditoria
+/*.cjs
+/*.mjs
+
+# VariaÁıes de arquivos tempor·rios
+*.bak-*
+*.backup.tsx

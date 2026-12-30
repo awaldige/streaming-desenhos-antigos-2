@@ -1,0 +1,118 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model criadores {
+  id_criador      Int                @id @default(autoincrement())
+  nome            String             @db.VarChar(255)
+  bio             String?
+  desenhos        desenhos[]
+  desenhos_vinculados desenho_criador[]
+}
+
+model desenho_streaming {
+  id_desenho   Int
+  id_streaming Int
+  desenhos     desenhos  @relation(fields: [id_desenho], references: [id_desenho], onDelete: Cascade, onUpdate: NoAction, map: "fk_ds_desenho")
+  streaming    streaming @relation(fields: [id_streaming], references: [id_streaming], onDelete: NoAction, onUpdate: NoAction, map: "fk_ds_streaming")
+
+  @@id([id_desenho, id_streaming])
+}
+
+model desenho_estudio {
+  id_desenho Int
+  id_estudio Int
+
+  desenhos desenhos @relation(fields: [id_desenho], references: [id_desenho], onDelete: Cascade, onUpdate: NoAction)
+  estudios estudios @relation(fields: [id_estudio], references: [id_estudio], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([id_desenho, id_estudio])
+  @@index([id_estudio])
+}
+
+model desenho_criador {
+  id_desenho Int
+  id_criador Int
+
+  desenhos desenhos @relation(fields: [id_desenho], references: [id_desenho], onDelete: Cascade, onUpdate: NoAction)
+  criadores criadores @relation(fields: [id_criador], references: [id_criador], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([id_desenho, id_criador])
+  @@index([id_criador])
+}
+
+model desenhos {
+  id_desenho        Int                 @id @default(autoincrement())
+  nome              String              @db.VarChar(255)
+  ano_lancamento    Int?                @db.SmallInt
+  descricao         String?
+  id_estudio        Int?
+  id_criador        Int?
+  imagem            String?             @db.VarChar(255)
+  video_url         String?             @db.VarChar(255)
+
+  desenho_streaming desenho_streaming[]
+  desenho_estudios  desenho_estudio[]
+  desenho_criadores desenho_criador[]
+
+  criadores         criadores?          @relation(fields: [id_criador], references: [id_criador], onDelete: NoAction, onUpdate: NoAction, map: "fk_desenho_criador")
+  estudios          estudios?           @relation(fields: [id_estudio], references: [id_estudio], onDelete: NoAction, onUpdate: NoAction, map: "fk_desenho_estudio")
+
+  personagens       personagens[]
+  temporadas        temporadas[]
+}
+
+model estudios {
+  id_estudio  Int              @id @default(autoincrement())
+  nome        String           @db.VarChar(255)
+  localizacao String?          @db.VarChar(255)
+  desenhos    desenhos[]
+  desenhos_vinculados desenho_estudio[]
+}
+
+model favoritos {
+  id         Int @id @default(autoincrement())
+  usuario_id Int
+  desenho_id Int
+
+  @@unique([usuario_id, desenho_id], map: "favoritos_usuario_desenho_unique")
+}
+
+model personagens {
+  id_personagem Int       @id @default(autoincrement())
+  nome          String    @db.VarChar(255)
+  descricao     String?
+  id_desenho    Int?
+  desenhos      desenhos? @relation(fields: [id_desenho], references: [id_desenho], onDelete: Cascade, onUpdate: NoAction, map: "fk_personagem_desenho")
+}
+
+model streaming {
+  id_streaming      Int                 @id @default(autoincrement())
+  nome_plataforma   String              @db.VarChar(255)
+  link_site         String?             @db.VarChar(255)
+  desenho_streaming desenho_streaming[]
+}
+
+model temporadas {
+  id_temporada     Int       @id @default(autoincrement())
+  id_desenho       Int?
+  numero_temporada Int?
+  ano_inicio       Int?      @db.SmallInt
+  ano_fim          Int?      @db.SmallInt
+  desenhos         desenhos? @relation(fields: [id_desenho], references: [id_desenho], onDelete: Cascade, onUpdate: NoAction, map: "fk_temporada_desenho")
+}
+
+model usuarios {
+  id_usuario Int      @id @default(autoincrement())
+  nome       String   @db.VarChar(100)
+  login      String   @unique @db.VarChar(50)
+  senha      String   @db.VarChar(255)
+  nivel      String?  @default("assinante") @db.VarChar(20)
+  criado_em  DateTime @default(now()) @db.Timestamp(6)
+}
